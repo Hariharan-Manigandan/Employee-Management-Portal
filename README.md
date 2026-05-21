@@ -1,27 +1,25 @@
-# EmployeeManagementPortal
+The Employee Management Portal is a CRUD-based web application built using Angular 18 and Angular Material.
+It allows users to manage employee records efficiently using a clean UI with dialog-based forms and table view.
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+The application supports adding, editing, deleting, and displaying employee data with validation using Reactive Forms.
 
-## Development server
+2. Tech Stack Used
+Angular 18
+Angular Material
+TypeScript
+HTML5
+SCSS
+Reactive Forms
+Local Storage (for data persistence)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+3. Features Implemented
+Add new employee using Angular Material Dialog
+Edit existing employee details
+Delete employee by Employee ID
+Reactive Form validation
+Angular Material Table with dynamic updates
+Prevent duplicate Employee ID
+Real-time table update without page refresh
 
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+4. Local Storage Details
+The application uses browser localStorage to persist employee data.
