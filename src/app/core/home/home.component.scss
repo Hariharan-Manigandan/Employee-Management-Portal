@@ -1,0 +1,18 @@
+.navbar {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+mat-icon {
+  font-size: 18px;
+  margin-left: 4px;
+}

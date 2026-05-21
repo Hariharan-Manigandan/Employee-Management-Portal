@@ -1,0 +1,52 @@
+<mat-toolbar color="primary" class="navbar">
+
+  <!-- Logo -->
+  <span class="logo">EMP</span>
+
+  <span class="spacer"></span>
+
+  <!-- Normal link -->
+  <button mat-button routerLink="/">Home</button>
+
+  <!-- Dropdown 1 -->
+  <button mat-button [matMenuTriggerFor]="servicesMenu">
+    Services
+    <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+
+  <mat-menu #servicesMenu="matMenu">
+    <button mat-menu-item>Web Design</button>
+    <button mat-menu-item>SEO</button>
+    <button mat-menu-item>Marketing</button>
+  </mat-menu>
+
+
+   <!-- Dropdown 2 -->
+  <button mat-button [matMenuTriggerFor]="productsMenu">
+    Products
+    <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+
+  <mat-menu #productsMenu="matMenu">
+    <button mat-menu-item>Product 1</button>
+    <button mat-menu-item>Product 2</button>
+  </mat-menu>
+
+  <!-- Normal link -->
+  <button mat-button (click)="onSignOut()">Sign out</button>
+
+ 
+
+</mat-toolbar>
+
+<!-- ------------------------------------------------------------------------------------------------ -->
+
+<app-employee-list
+  [data]="employees"
+  [columns]="columns"
+  [columnLabels]="columnLabels">
+</app-employee-list>
+
+
+<!--  -->
+

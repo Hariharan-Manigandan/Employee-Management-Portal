@@ -1,0 +1,139 @@
+<div class="auth-container">
+
+  <mat-card class="auth-card">
+
+    <h2 class="title">
+      {{ isLoginMode ? 'Login' : 'Create Account' }}
+    </h2>
+@if (isLoginMode) {
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="Enter your email">
+        <mat-icon matSuffix>email</mat-icon>
+        @if (userForm.controls.email.hasError('required')) {
+          <mat-error>Email is required</mat-error>
+        }
+        @if (userForm.controls.email.hasError('email')) {
+          <mat-error>Invalid email</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Enter password">
+
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+          <mat-icon>
+            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </button>
+        @if (userForm.controls.password.hasError('required')) {
+          <mat-error>Password is required</mat-error>
+        }
+        @if (userForm.controls.password.hasError('minlength')) {
+          <mat-error>Minimum 6 characters</mat-error>
+        }
+
+      </mat-form-field>
+
+      <!-- Submit Button -->
+
+      <button mat-raised-button color="primary" class="full-width" type="submit"> {{ isLoginMode ? 'Login' : 'Signup' }}
+      </button>
+
+      <!-- Toggle -->
+
+      <div class="toggle-text">
+
+        <span>
+          {{ isLoginMode
+              ? "Don't have an account?"
+              : "Already have an account?" }}
+        </span>
+
+        <button mat-button color="primary" type="button" (click)="switchMode()">{{ isLoginMode ? 'Signup' : 'Login' }}
+
+        </button>
+
+      </div>
+
+    </form>
+}
+
+
+
+    <!-- --------------------------------------------------------------------------------------------------- -->
+    @if (!isLoginMode) {
+    <form [formGroup]="signUpForm" (ngSubmit)="onSignUpFormSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter your name">
+            <mat-icon matSuffix>person</mat-icon>
+            @if (signUpForm.controls.name.hasError('required')) {
+            <mat-error>Name is required</mat-error>
+            }
+        </mat-form-field>
+      
+        <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="Enter your email">
+        <mat-icon matSuffix>email</mat-icon>
+        @if (signUpForm.controls.email.hasError('required')) {
+            <mat-error>Email is required</mat-error>
+        }
+        @if (signUpForm.controls.email.hasError('email')) {
+            <mat-error>Invalid email</mat-error>
+        }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Enter password">
+
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>
+            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+        </button>
+        @if (signUpForm.controls.password.hasError('required')) {
+            <mat-error>Password is required</mat-error>
+        }
+        @if (signUpForm.controls.password.hasError('minlength')) {
+            <mat-error>Minimum 6 characters</mat-error>
+        }
+
+        </mat-form-field>
+
+      <!-- Submit Button -->
+
+      <button mat-raised-button color="primary" class="full-width" type="submit"> {{ isLoginMode ? 'Login' : 'Signup' }}
+      </button>
+
+      <!-- Toggle -->
+
+      <div class="toggle-text">
+
+        <span>
+          {{ isLoginMode
+              ? "Don't have an account?"
+              : "Already have an account?" }}
+        </span>
+
+        <button mat-button color="primary" type="button" (click)="switchMode()">{{ !isLoginMode ? 'Signup' : 'Login' }}
+
+        </button>
+
+      </div>
+
+    </form>
+}
+</mat-card>
+
+<mat-card class="auth-card">
+    <img src="assets/img.svg" alt="My SVG">
+</mat-card>
+
+</div>

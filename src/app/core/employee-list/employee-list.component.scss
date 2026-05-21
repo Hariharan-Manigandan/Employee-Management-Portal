@@ -1,0 +1,184 @@
+table {
+  width: 100%;
+}
+
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+mat-form-field {
+  width: 220px;
+}
+
+:host {
+  display: block;
+  padding: 24px;
+  background: #f5f7fb;
+  min-height: 100%;
+}
+
+/* =========================
+   FILTER SECTION
+========================= */
+
+.filter-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* =========================
+   TABLE WRAPPER
+========================= */
+
+.table-wrapper {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.04),
+    0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.mat-mdc-header-row {
+  background: #f8fafc;
+  height: 60px;
+}
+
+.mat-mdc-header-cell {
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* =========================
+   ROWS
+========================= */
+
+.mat-mdc-row {
+  height: 58px;
+  transition: background-color 0.2s ease;
+}
+
+.mat-mdc-row:hover {
+  background-color: #f8fafc;
+}
+
+/* =========================
+   CELLS
+========================= */
+
+.mat-mdc-cell {
+  color: #334155;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* =========================
+   STATUS STYLING
+========================= */
+
+.status-active {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.status-inactive {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  background: #2563eb !important;
+  color: white !important;
+  border-radius: 8px;
+}
+
+.delete-btn {
+  background: #dc2626 !important;
+  color: white !important;
+  border-radius: 8px;
+}
+
+/* =========================
+   PAGINATOR
+========================= */
+
+mat-paginator {
+  border-top: 1px solid #e2e8f0;
+  background: white;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  :host {
+    padding: 12px;
+  }
+
+  .filter-container {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    font-size: 13px;
+  }
+}
+
+
+// #f5f7fb - Light background for the entire component
+// #ffffff - White background for the table wrapper
+// #f8fafc - Light background for the header row and hover effect
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.title-section h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.title-section p {
+  margin: 2px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}

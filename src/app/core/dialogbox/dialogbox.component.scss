@@ -1,0 +1,10 @@
+.employee-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+mat-form-field {
+  width: 100%;
+}
